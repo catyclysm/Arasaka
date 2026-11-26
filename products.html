@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Products — Arasaka Corporation</title>
+  <meta name="description" content="An unofficial Cyberpunk 2077 fan site: the Arasaka corporate site as it might look in 2077.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="js/core.js"></script>
+  <script type="module" src="js/pages.js"></script>
+</head>
+<body data-nav="products" data-page="products">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+
+    <section class="phero" data-section aria-labelledby="h1" style="min-height:62vh">
+      <div class="loop" data-loop="manufacturing" data-seed="0.5" aria-hidden="true"></div>
+      <div class="phero-inner wrap">
+        <div class="crumbs mono"><a href="index.html">Arasaka</a><span>/</span><span class="red">Products</span></div>
+        <h1 class="display" id="h1" data-lines>Products</h1>
+        <p class="lead" data-reveal>Weapons, cyberware, vehicles and security systems, built to the Arasaka standard.</p>
+      </div>
+    </section>
+    <section class="section wrap" data-section aria-label="Catalogue" style="padding-top:60px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <span class="mono dim" id="filter-status" role="status">6 results // ALL</span>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+  </main>
+</body>
+</html>

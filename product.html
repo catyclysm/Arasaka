@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product — Arasaka Corporation</title>
+  <meta name="description" content="An unofficial Cyberpunk 2077 fan site: the Arasaka corporate site as it might look in 2077.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="js/core.js"></script>
+  <script type="module" src="js/pages.js"></script>
+</head>
+<body data-nav="products" data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+
+    <section class="viewer" id="viewer" data-section aria-labelledby="p-h1">
+      <div class="viewer-stick">
+        <div class="viewer-stage brackets static" aria-label="3D model: drag or use arrow keys to rotate" role="img">
+          <canvas id="p-gl" aria-hidden="true"></canvas>
+          <div class="hud" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <span class="lbl mono">DRAG // ROTATE · SCROLL // EXPLODE</span><span class="lbl2 mono dim">ARASAKA_INDUSTRIAL<br>KYOTO // LOT 2077-11</span></div>
+        </div>
+        <div class="viewer-side">
+          <div class="crumbs mono"><a href="index.html">Arasaka</a><span>/</span><a href="products.html">Products</a><span>/</span><span class="red" id="p-crumb"></span></div>
+          <div><span class="mono kicker" id="p-cat"></span><h1 class="display" id="p-h1" style="font-size:clamp(34px,3.6vw,60px);margin-top:10px"></h1><p id="p-blurb" style="color:#cfcfd2;margin:14px 0 0"></p></div>
+          <div class="devpanel" id="dev"></div>
+          <div class="explode-meter mono"><span>EXPLODE</span><div class="bar"><span id="ex-bar"></span></div><span id="ex-val" class="red">00%</span>
+            <button type="button" class="tool" id="ex-toggle" aria-pressed="false" style="border-color:var(--line-2)">TOGGLE</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" data-section aria-labelledby="spec-h">
+      <div class="proto-grid">
+        <div><span class="mono kicker">Spec sheet</span><h2 class="display" id="spec-h" data-lines style="font-size:clamp(38px,5vw,80px);margin-top:12px">Technical<br>data</h2>
+          <p style="color:#bdbdc2;max-width:44ch">The table holds the same data as the 3D viewer, for screen readers and anyone with motion turned off.</p></div>
+        <table class="spec-table" id="spec-table"></table>
+      </div>
+    </section>
+    <section class="section wrap" data-section aria-labelledby="oth-h" style="padding-top:0">
+      <div class="sec-head"><h2 class="display" id="oth-h" data-lines>Also in<br>the catalogue</h2><a class="link-arrow" href="products.html">All products →</a></div>
+      <div class="pgrid" id="others"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arasaka Corporation — Security. Power. Control.</title>
+  <meta name="description" content="An unofficial Cyberpunk 2077 fan site: the Arasaka corporate site as it might look in 2077.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="js/core.js"></script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body data-nav="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+
+    <!-- 01 HERO -->
+    <section class="hero" data-section aria-labelledby="hero-h">
+      <div class="hero-feed" aria-hidden="true">
+        <video class="hero-video" muted playsinline loop preload="auto" poster="assets/video/hero-poster.jpg"></video>
+        <canvas class="hero-fx"></canvas>
+        <div class="hero-grade"></div>
+        <div class="hero-seam"></div>
+      </div>
+      <div class="hero-copy">
+        <div class="kicker mono"><span class="dots" data-scramble="500">ARASAKA_CORPORATION</span><span class="dim" data-scramble="600">EST. 1915</span><span class="dim" data-scramble="700">TOKYO // NIGHT CITY // ORBIT</span></div>
+        <h1 class="display" id="hero-h" data-lines>Security.<br>Power.<br>Control.</h1>
+        <p class="hero-sub" data-reveal style="--i:4">The world’s foremost provider of corporate security, banking and manufacturing. Protecting what matters since 1915.</p>
+        <div class="hero-actions" data-reveal style="--i:6">
+          <a class="btn" href="divisions.html">Explore divisions <span class="arr">→</span></a>
+          <a class="link-arrow" href="security.html">Saburo Protocol ↗</a>
+        </div>
+      </div>
+      <div class="hero-status panel" data-reveal style="--i:5">
+        <div class="panel-h"><span>Node_status</span><span class="dim">v20.77</span></div>
+        <div class="panel-b">
+          <div class="row"><span>Status</span><span class="ok" data-status>ONLINE</span></div>
+          <div class="row"><span>Security</span><span>biometric.1</span></div>
+          <div class="row"><span>ICE</span><span>BLACK // ARMED</span></div>
+          <div class="row"><span>Node</span><span>NC-WEST-07</span></div>
+          <div class="row"><span>Host</span><button type="button" class="pixel red" data-loopback style="font-size:18px;line-height:1">127.0.0.1</button></div>
+          <div class="row"><span>Visitor</span><span>GUEST</span></div>
+        </div>
+      </div>
+      <div class="hero-jp jp-v" aria-hidden="true">荒坂　アラサカ社</div>
+      <div class="hero-foot">
+        <div class="hero-scroll mono"><i aria-hidden="true"></i><span>Scroll // 01</span></div>
+        <div class="set-counter" aria-hidden="true">FEED // ARASAKA_CAM <b id="feed-tc">00:00:00</b> <span class="red">● REC</span></div>
+      </div>
+    </section>
+
+    <!-- 02 MANIFESTO -->
+    <section class="manifesto" data-section aria-label="Manifesto">
+      <div class="manifesto-stick wrap">
+        <div class="manifesto-bar" aria-hidden="true"><span></span></div>
+        <p class="manifesto-text" id="manifesto">Since 1915 Arasaka has stood between order and chaos. We guard the cities that never sleep, bank the fortunes that move the world, lift humanity into orbit and, for those who are worthy, secure the soul itself against the last enemy of all: time.</p>
+        <div class="manifesto-jp jp-v" aria-hidden="true">荒坂</div>
+        <div class="manifesto-meta mono dim" aria-hidden="true"><span>02 // Manifesto</span><span>Saburo Arasaka, 1915–</span></div>
+      </div>
+    </section>
+
+    <!-- 03 DIVISIONS -->
+    <section class="hscroll" id="divisions" data-section aria-labelledby="div-h">
+      <div class="hscroll-stick">
+        <div class="hscroll-label mono"><span class="kicker">03 // </span><span id="div-h">Divisions</span></div>
+        <div class="hscroll-track" id="div-track"></div>
+        <div class="hscroll-hud mono">
+          <span id="div-count">01 / 05</span>
+          <div class="bar"><span id="div-bar"></span></div>
+          <div class="keys"><button type="button" id="div-prev" aria-label="Previous division">←</button><button type="button" id="div-next" aria-label="Next division">→</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 NUMBERS -->
+    <section class="section numbers" data-section aria-labelledby="num-h">
+      <svg class="circuit" id="circuit" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="wrap" style="position:relative;z-index:2">
+        <div class="sec-head">
+          <h2 class="display" id="num-h" data-lines>By the<br>numbers</h2>
+          <div class="sec-meta"><span class="mono dim">FY2077 // Audited*</span><span class="sec-num">04</span></div>
+        </div>
+        <div class="num-grid">
+          <div class="num"><span class="mono kicker">Market cap</span><div class="num-v"><span data-count="4.72" data-dec="2" data-pre="€$ ">0</span><small>T</small></div><p>Largest corporation on the Pacific Rim by valuation.</p></div>
+          <div class="num"><span class="mono kicker">Personnel</span><div class="num-v"><span data-count="1.24" data-dec="2">0</span><small>M</small></div><p>Employees, contractors and security forces worldwide.</p></div>
+          <div class="num"><span class="mono kicker">Orbital stations</span><div class="num-v"><span data-count="7">0</span></div><p>Habitats and platforms in low and high orbit.</p></div>
+          <div class="num"><span class="mono kicker">Cities</span><div class="num-v"><span data-count="41">0</span></div><p>Municipal security contracts on four continents.</p></div>
+        </div>
+        <p class="mono dim" style="margin-top:18px">*In-world figures. This is fiction.</p>
+      </div>
+    </section>
+
+    <!-- 05 FEATURED PRODUCT -->
+    <section class="feature" id="feature" data-section aria-labelledby="feat-h">
+      <div class="feature-stick">
+        <div class="feature-stage brackets static">
+          <canvas id="feature-gl" aria-hidden="true"></canvas>
+          <div class="hud" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <span class="lbl mono">MODEL // AOA-4 <span class="red" id="feat-rot">000°</span></span>
+            <span class="lbl2 mono dim">EXPLODE <span class="red" id="feat-ex">00%</span><br>SCROLL TO INSPECT</span></div>
+        </div>
+        <div class="feature-specs">
+          <span class="mono kicker">05 // Featured · Cyberware</span>
+          <h2 class="display" id="feat-h" data-lines>Ocular<br>Array Mk.IV</h2>
+          <p style="margin:0;color:#c9c9cd;max-width:46ch">Kiroshi-pattern optics, rebuilt to Arasaka tolerance. Threat overlay, 40× zoom and a neural link fast enough to see the shot before it is fired.</p>
+          <ul class="spec-list" id="feat-specs"></ul>
+          <div><a class="btn" href="product.html?p=optic">Open product file <span class="arr">→</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 SUBSIDIARIES -->
+    <section class="section" data-section aria-labelledby="sub-h" style="padding-bottom:40px">
+      <div class="wrap sec-head" style="margin-bottom:28px">
+        <h2 class="mono" id="sub-h" style="margin:0;font-size:12px"><span class="kicker">06 // </span>Subsidiaries &amp; holdings</h2>
+        <span class="mono dim">Hover to slow</span>
+      </div>
+      <div class="marquee" id="marquee"><div class="marquee-track" id="marquee-track"></div></div>
+    </section>
+
+    <!-- 07 NEWSROOM -->
+    <section class="section wrap" data-section aria-labelledby="news-h">
+      <div class="sec-head">
+        <h2 class="display" id="news-h" data-lines>Newsroom</h2>
+        <div class="sec-meta"><span class="mono dim">Press // Corporate communications</span><span class="sec-num">07</span></div>
+      </div>
+      <div class="news-grid" id="news"></div>
+    </section>
+
+    <!-- 08 CTA -->
+    <section class="join" data-section aria-labelledby="join-h">
+      <div class="loop" data-loop="smoke" data-seed="0.6" aria-hidden="true"></div>
+      <div class="join-inner wrap">
+        <span class="mono kicker">08 // Careers</span>
+        <h2 class="display" id="join-h"><span id="join-a">Join the</span><br><span class="scr" id="join-b">Family</span></h2>
+        <p style="margin:0;max-width:46ch;color:#cfcfd2">Loyalty is rewarded. Talent is protected. Your future, secured by Arasaka.</p>
+        <a class="btn" href="restricted.html?s=careers">Begin loyalty assessment <span class="arr">→</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Security / Saburo Protocol — Arasaka Corporation</title>
+  <meta name="description" content="An unofficial Cyberpunk 2077 fan site: the Arasaka corporate site as it might look in 2077.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="js/core.js"></script>
+  <script type="module" src="js/security.js"></script>
+</head>
+<body data-nav="security" data-page="security">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+
+    <section class="threat" data-section aria-labelledby="h1">
+      <canvas aria-hidden="true"></canvas>
+      <div class="threat-nodes" aria-label="Threat map nodes"></div>
+      <div class="threat-copy">
+        <div class="crumbs mono"><a href="index.html">Arasaka</a><span>/</span><span class="red">Security</span></div>
+        <h1 class="display" id="h1" data-lines style="margin-top:14px">Threat<br>map</h1>
+        <p style="color:#cfcfd2;max-width:40ch">Live status of Arasaka sites and active intrusions. Hover or focus a node for its readout. Drag to rotate.</p>
+        <div class="tagrow mono" style="margin-top:8px"><span class="dots">Asset</span><span style="color:var(--signal-blue)">■ Hostile</span></div>
+        <div class="threat-side panel">
+        <div class="panel-h"><span>Sites // 08</span><span data-status class="ok">NOMINAL</span></div>
+        <ul class="node-list" id="node-list"></ul>
+      </div>
+      </div>
+    </section>
+    <section class="section wrap" data-section aria-labelledby="sp-h">
+      <div class="proto-grid">
+        <div>
+          <span class="mono kicker">Saburo Protocol</span>
+          <h2 class="display" id="sp-h" data-lines style="font-size:clamp(44px,7vw,120px);margin-top:14px">Seven<br>layers<br>of ICE</h2>
+          <p style="color:#cfcfd2;max-width:52ch;margin-top:24px">Every Arasaka subnet sits behind seven nested layers of black ICE. Intruders are traced in under three seconds, burned in under five, and held for the counter-netrunning team.</p>
+          <ol class="cap-list" style="grid-template-columns:1fr;margin-top:30px">
+            <li><span class="mono red">L1</span><div><h3>Perimeter</h3><p>Handshake verification and biometric challenge.</p></div></li>
+            <li><span class="mono red">L4</span><div><h3>Trace</h3><p>Back-propagation to the intruder’s deck and physical location.</p></div></li>
+            <li><span class="mono red">L7</span><div><h3>Black ICE</h3><p>Lethal countermeasures. Authorised by the Saburo Protocol.</p></div></li>
+          </ol>
+        </div>
+        <div style="display:grid;gap:18px">
+          <div class="devpanel">
+            <div class="devpanel-h"><div class="ttl">防壁システム<br>[荒坂産業]</div><div class="jp">SP-BLK</div></div>
+            <div class="devpanel-sub">SYSTEM_STATUS:</div>
+            <div class="devpanel-b">
+              <div class="row"><span>SERVICE STATUS:</span><span>RUNNING</span></div>
+              <div class="row"><span>SYSTEM:</span><span data-status>SECURE</span></div>
+              <div class="row"><span>DATA INTEGRITY:</span><span data-status>NOMINAL</span></div><hr>
+              <div class="row"><span>dev_fingerprint0</span><span>ARMED</span></div>
+              <div class="row"><span>dev_iris0</span><span>ARMED</span></div>
+              <div class="row"><span>passcode0</span><span>ARMED</span></div>
+              <div class="row"><span>passcode1</span><span>ARMED</span></div><hr>
+              <div class="row"><span>HOST:</span><button type="button" class="pixel" data-loopback style="font-size:26px;line-height:1;color:var(--accent)">127.0.0.1</button></div>
+            </div>
+          </div>
+          <p class="mono dim" style="margin:0">Loopback diagnostics respond to persistence. Knock five times.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
