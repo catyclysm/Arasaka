@@ -68,60 +68,6 @@ void main(){
   gl_FragColor = vec4(finish(col, uv), 1.);
 }`,
 
-  // Arasaka AV hangar (after the in-game footage): a slow dolly down a slatted bay
-  // toward a hovering AV under a ceiling light slit.
-  aerospace: `
-float hitPlane(vec3 d, vec3 n, float c){ float dn = dot(n, d); return dn > 1e-4 ? c/dn : 1e9; }
-void main(){
-  vec2 uv = gl_FragCoord.xy/uRes; vec2 p = (gl_FragCoord.xy-.5*uRes)/uRes.y;
-  float T = uTime + uSeed*10.;
-  vec3 d = normalize(vec3(p.x, p.y + .06, 1.25));
-  float tf = hitPlane(d, vec3(0.,-1.,0.), 1.);
-  float twr = hitPlane(d, normalize(vec3(1.,.35,0.)), 1.25*.943);
-  float twl = hitPlane(d, normalize(vec3(-1.,.35,0.)), 1.25*.943);
-  float tcr = hitPlane(d, normalize(vec3(.45,1.,0.)), 1.15*.912);
-  float tcl = hitPlane(d, normalize(vec3(-.45,1.,0.)), 1.15*.912);
-  float t = min(min(tf, min(twr, twl)), min(tcr, tcl));
-  vec3 h = d*t; float z = h.z + T*.9;
-  vec3 warm = vec3(1., .5, .4); vec3 col = vec3(0.);
-  if (t == tf) {
-    float strips = line(abs(h.x) - .32, .012*t) + line(abs(h.x) - .95, .014*t)*.8 + line(abs(h.x) - 1.42, .016*t)*.6;
-    float seams = line(fract(z*.35) - .5, .01*t)*.25;
-    float refl = exp(-abs(h.x)*2.2)*.22;
-    col = vec3(.05,.02,.018) + RED*strips*1.3 + warm*strips*.35 + DEEP*seams*1.6 + warm*refl*1.4;
-  } else if (t == twr || t == twl) {
-    float slat = line(fract(z*1.6) - .5, .035);
-    float seamLow = exp(-(h.y + 1.)*14.)*1.2;
-    float rib = line(fract(z*.4) - .5, .05);
-    col = vec3(.08,.03,.026)*(.55 + .45*slat) + DEEP*slat*.6 + warm*rib*.22 + RED*seamLow*1.1 + warm*seamLow*.35;
-    col += warm*exp(-abs(h.y - .8)*5.)*.22 + warm*exp(-t*.25)*.06;
-  } else {
-    float slit = smoothstep(.2, .14, abs(h.x));
-    float panel = line(fract(z*.8) - .5, .02)*.4;
-    col = vec3(.04,.02,.016) + DEEP*panel + warm*exp(-(abs(h.x) - .14)*5.)*.55;
-    col = mix(col, vec3(1., .78, .7)*1.6, slit);
-  }
-  col = mix(col, DEEP*.45 + warm*.06, 1. - exp(-t*.07));
-  float shaft = exp(-abs(p.x)*7.)*smoothstep(-.35, .45, p.y)*.32;
-  col += warm*shaft;
-  for (int i = 0; i < 18; i++) {
-    float fi = float(i);
-    vec2 mp = vec2(hash(vec2(fi, 1.))*.8 - .4, fract(hash(vec2(fi, 2.)) - T*.02*(.5 + hash(vec2(fi,3.))))*1.1 - .5);
-    col += warm*smoothstep(.004, .0, length(p - mp))*.7*exp(-abs(mp.x)*3.);
-  }
-  vec2 q = (p - vec2(0., -.17 + sin(T*1.1)*.006))*1.8;
-  float body = length(max(abs(q) - vec2(.11, .018), 0.)) - .03;
-  float wing = length(max(abs(q - vec2(0., .004)) - vec2(.26, .006), 0.)) - .004;
-  float nac = min(length((q - vec2(.27, -.012))/vec2(1., 1.6)) - .032, length((q - vec2(-.27, -.012))/vec2(1., 1.6)) - .032);
-  float cab = length(max(abs(q - vec2(0., .04)) - vec2(.045, .012), 0.)) - .012;
-  float av = min(min(body, wing), min(nac, cab));
-  col = mix(col, vec3(.012,.008,.008), smoothstep(.003, .0, av));
-  col += RED*line(av, .0025)*.9 + warm*line(av, .0015)*.25*step(0., q.y);
-  col += RED*(exp(-length(q - vec2(.27, -.045))*40.) + exp(-length(q - vec2(-.27, -.045))*40.))*(.8 + .2*sin(T*7.));
-  col += DEEP*exp(-length((p - vec2(0., -.3))*vec2(1., 6.))*6.)*.5;
-  gl_FragColor = vec4(finish(col, uv), 1.);
-}`,
-
   // Neural filaments, engram pulses, scanning ring.
   relic: `
 void main(){
@@ -188,7 +134,7 @@ function program(name) {
 }
 
 // Scenes that need real 3D (banking card, manufacturing pipes) render via Three.js.
-const THREE_SCENES = new Set(['banking', 'manufacturing']);
+const THREE_SCENES = new Set(['aerospace', 'banking', 'manufacturing']);
 let three3d = null, loading3d = null; const scenes3d = {};
 function render3d(name, ctx2d, w, hgt, time) {
   if (!three3d) { loading3d ||= import('./loops3d.js').then((m) => { three3d = m; }); return false; }

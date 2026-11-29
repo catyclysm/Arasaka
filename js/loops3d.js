@@ -2,6 +2,7 @@
 // then copied into each loop's 2D canvas (same pipeline as the shader loops).
 //   banking       — an Arasaka Bank card floating over a live circuit board
 //   manufacturing — an isometric wireframe plant with glowing red pipe runs
+//   aerospace     — low orbit: planet limb and a ring station
 import * as THREE from 'three';
 
 const MAX = 1024;
@@ -263,7 +264,128 @@ function manufacturing() {
   };
 }
 
-const FACTORIES = { banking, manufacturing };
+// ------------------------------------------------------------------ AEROSPACE
+// Low orbit (after the reference still): a planet limb with a burning atmosphere
+// and a ring station turning on its spindle.
+const NOISE = `
+float h3(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x + p.y + p.z)); }
+float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3. - 2.*f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm3(vec3 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a*n3(p); p *= 2.07; a *= .5; } return v; }`;
+
+function aerospace() {
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+  const dot = softDot();
+  const SUN = new THREE.Vector3(0.9, 0.35, 0.45).normalize();
+
+  // Stars + a faint violet-red galactic band
+  const N = 2600, sp = new Float32Array(N * 3), sc = new Float32Array(N * 3);
+  const tmp = new THREE.Vector3(), cA = new THREE.Color(0xffe4e6), cB = new THREE.Color(0xff5a6e), cC = new THREE.Color(0x8a6cff);
+  for (let i = 0; i < N; i++) {
+    const band = i < 1100;
+    let x = rnd() * 2 - 1, y = rnd() * 2 - 1, z = -rnd();
+    if (band) { const t = rnd() * 2 - 1; x = t; y = -0.35 * t + (rnd() - 0.5) * 0.22 * (1 - Math.abs(t)) + 0.05; z = -0.9; }
+    tmp.set(x, y, z).normalize().multiplyScalar(120); sp.set([tmp.x, tmp.y, tmp.z], i * 3);
+    const c = band ? (rnd() < 0.5 ? cB : cC) : (rnd() < 0.85 ? cA : cB);
+    const k = band ? 0.25 + rnd() * 0.35 : 0.4 + rnd() * 0.6;
+    sc.set([c.r * k, c.g * k, c.b * k], i * 3);
+  }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.6, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+
+  // Planet: dark night side, crimson day side, city lights, hard bright limb
+  const planetU = { uT: { value: 0 }, uSun: { value: SUN } };
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(9, 96, 64), new THREE.ShaderMaterial({
+    uniforms: planetU,
+    vertexShader: 'varying vec3 vN; varying vec3 vP; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vP = position; vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: NOISE + `
+      uniform float uT; uniform vec3 uSun; varying vec3 vN; varying vec3 vP; varying vec3 vV;
+      void main(){
+        vec3 p = normalize(vP);
+        float ca = cos(uT*.01), sa = sin(uT*.01); p.xz = mat2(ca, -sa, sa, ca)*p.xz;
+        float land = smoothstep(.48, .56, fbm3(p*3.2));
+        float cloud = smoothstep(.55, .8, fbm3(p*6. + vec3(uT*.006, 0., 0.)));
+        float day = clamp(dot(vN, uSun)*1.4 + .15, 0., 1.);
+        vec3 ocean = vec3(.05, .006, .012), ground = vec3(.32, .04, .06);
+        vec3 col = (mix(ocean, ground, land)*day + vec3(.9, .35, .4)*cloud*day*.4)*.38;
+        float city = step(.72, fbm3(p*40.))*land*(1. - smoothstep(0., .25, day));
+        col += vec3(1., .25, .3)*city*.9;
+        float rim = pow(1. - max(dot(vN, vV), 0.), 2.2);
+        col += mix(vec3(.95, .14, .22), vec3(1., .82, .84), rim*rim)*rim*(.6 + day*2.4);
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  }));
+  planet.position.set(-12.5, -3.2, -16);
+  scene.add(planet);
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(9.45, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { uSun: { value: SUN } }, side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'uniform vec3 uSun; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1. - abs(dot(vN, vV)), 3.); float lit = clamp(dot(-vN, uSun)*.7 + .45, 0., 1.); gl_FragColor = vec4(mix(vec3(1.,.15,.25), vec3(1.,.75,.8), f)*f*lit*2.6, f); }',
+  }));
+  atmo.position.copy(planet.position);
+  scene.add(atmo);
+
+  // Lights for the hard-surface objects
+  scene.add(new THREE.AmbientLight(0x2a0a10, 1.2));
+  const sun = new THREE.DirectionalLight(0xffd6d8, 2.6); sun.position.copy(SUN).multiplyScalar(20); scene.add(sun);
+  const rimL = new THREE.DirectionalLight(0xff2a40, 1.6); rimL.position.set(-10, -2, -6); scene.add(rimL);
+  const hull = new THREE.MeshStandardMaterial({ color: 0x1a1416, metalness: 0.7, roughness: 0.38 });
+  const pale = new THREE.MeshStandardMaterial({ color: 0x8c8486, metalness: 0.3, roughness: 0.55 });
+  const edge = new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 0.35 });
+  const withEdges = (mesh) => { mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 25), edge)); return mesh; };
+
+  // Ring station: spindle, two stacked habitat rings with light strips, solar wings, dish
+  const station = new THREE.Group(), spin = new THREE.Group();
+  station.add(spin);
+  const spindle = withEdges(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 4.2, 20), hull)); spindle.position.y = -1.3; spin.add(spindle);
+  [[-3.1, 0.24], [-2.1, 0.2], [-0.6, 0.18], [0.5, 0.3]].forEach(([y, r]) => { const c = withEdges(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.28, 20), hull)); c.position.y = y; spin.add(c); });
+  const stripMats = [];
+  [[0.55, 1.35], [0.2, 1.15], [-0.15, 0.85]].forEach(([y, R], i) => {
+    const ring = withEdges(new THREE.Mesh(new THREE.TorusGeometry(R, 0.09, 12, 96), hull)); ring.rotation.x = Math.PI / 2; ring.position.y = y; spin.add(ring);
+    const sm = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uT: { value: 0 }, uK: { value: i * 1.7 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: 'uniform float uT; uniform float uK; varying vec2 vUv; void main(){ float seg = step(.35, fract(vUv.x*48.)); float tw = .65 + .35*sin(vUv.x*90. + uT*2. + uK); vec3 c = mix(vec3(1.,.16,.28), vec3(.75,.55,1.), step(.82, fract(vUv.x*12. + uK))); gl_FragColor = vec4(c*seg*tw*2.4, 1.); }',
+    });
+    stripMats.push(sm);
+    const strip = new THREE.Mesh(new THREE.TorusGeometry(R + 0.075, 0.022, 6, 160), sm); strip.rotation.x = Math.PI / 2; strip.position.y = y; spin.add(strip);
+    const strip2 = new THREE.Mesh(new THREE.TorusGeometry(R - 0.075, 0.016, 6, 160), sm); strip2.rotation.x = Math.PI / 2; strip2.position.y = y + 0.05; spin.add(strip2);
+  });
+  for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; const s = withEdges(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.04, 0.05), hull)); s.position.set(Math.cos(a) * 0.65, 0.2, Math.sin(a) * 0.65); s.rotation.y = -a; spin.add(s); }
+  // Fixed (non-spinning) solar wings + dish on the upper mast
+  const mast = withEdges(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 10), hull)); mast.position.set(0.2, 1.9, 0); mast.rotation.z = -0.25; station.add(mast);
+  const panelMat = new THREE.MeshStandardMaterial({ color: 0x120a10, metalness: 0.4, roughness: 0.3, emissive: 0x2a0610, emissiveIntensity: 0.6 });
+  for (let k = 0; k < 6; k++) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.02, 0.32), panelMat); p.add(new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry), new THREE.LineBasicMaterial({ color: 0xff4a5c, transparent: true, opacity: 0.55 })));
+    p.position.set(1.7, 2.2 + k * 0.24, -0.2); p.rotation.set(0.15, 0.2, -0.32); station.add(p);
+  }
+  const dish = withEdges(new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 8, 0, Math.PI * 2, 0, 0.9), pale)); dish.position.set(0.55, 1.6, 0.2); dish.rotation.set(-0.6, 0, 0.9); station.add(dish);
+  station.position.set(3.2, -0.6, -9);
+  station.rotation.set(0.35, 0.2, -0.55);
+  station.scale.setScalar(1.15);
+  scene.add(station);
+  // Station glow
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xff2a44, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.set(6, 6, 1); halo.position.copy(station.position); scene.add(halo);
+
+  return {
+    scene, cam,
+    update(t, aspect) {
+      cam.aspect = aspect; cam.fov = aspect < 1 ? 62 : 40; cam.updateProjectionMatrix();
+      cam.position.set(Math.sin(t * 0.05) * 0.5, Math.sin(t * 0.04) * 0.25, 0);
+      cam.lookAt(0.6 + Math.sin(t * 0.03) * 0.3, 0, -10);
+      planetU.uT.value = t;
+      spin.rotation.y = t * 0.18;
+      station.position.y = -0.6 + Math.sin(t * 0.2) * 0.08;
+      halo.position.copy(station.position);
+      stripMats.forEach((m) => { m.uniforms.uT.value = t; });
+    },
+  };
+}
+
+const FACTORIES = { banking, manufacturing, aerospace };
 export const has = (name) => name in FACTORIES;
 export function create(name) { return FACTORIES[name](); }
 

@@ -354,16 +354,16 @@ html.reduce-motion .loop-play { display: inline-flex; }
   radial-gradient(ellipse 60% 50% at 25% 90%, rgba(122,10,16,.5), transparent 70%),
   radial-gradient(ellipse 90% 60% at 50% 110%, rgba(230,32,42,.18), transparent 70%),
   var(--ink-0); }
-.hero-feed { position: absolute; inset: 0; overflow: hidden; background: #050505 url(../assets/video/hero-poster.jpg) center / cover no-repeat; }
+.hero-feed { position: absolute; top: 0; bottom: 0; right: 0; left: 36%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 14%, #000 38%); background: #050505 url(../assets/video/hero-poster.jpg) center / cover no-repeat; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); filter: contrast(1.08) saturate(.9) brightness(.82); }
 .hero-fx { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.06); transition: transform 1.2s var(--ease); }
 .hero.fx-on .hero-grade::after { display: none; }
 .hero.fx-on .hero-feed { background: #050505; }
 .hero-grade { position: absolute; inset: 0; pointer-events: none; background:
-  linear-gradient(90deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.55) 38%, rgba(5,5,5,.1) 70%),
   linear-gradient(0deg, rgba(5,5,5,.95) 0%, transparent 35%),
   linear-gradient(180deg, rgba(5,5,5,.6) 0%, transparent 22%),
-  radial-gradient(ellipse 80% 70% at 70% 60%, rgba(230,32,42,.16), transparent 70%); }
+  radial-gradient(ellipse 80% 70% at 60% 60%, rgba(230,32,42,.14), transparent 70%); }
 .hero-grade::after { content: ""; position: absolute; inset: 0; background: rgba(122,10,16,.22); mix-blend-mode: color; }
 html.breach .hero-grade::after { background: rgba(43,58,143,.55); }
 .hero-seam { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: repeating-linear-gradient(to bottom, rgba(230,32,42,.55) 0 2px, rgba(0,0,0,.85) 2px 5px); }
@@ -386,7 +386,8 @@ html.breach .hero-grade::after { background: rgba(43,58,143,.55); }
 .set-counter b { color: var(--paper); font-weight: 500; }
 
 @media (max-width: 980px) {
-  .hero-status, .hero-jp { display: none; }
+  .hero-feed { left: 0; top: 38%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+  .hero-status, .hero-jp, .set-counter { display: none; }
   .hero-copy { max-width: none; right: var(--gutter); top: 96px; }
 }
 
